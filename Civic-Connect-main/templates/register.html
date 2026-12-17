@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicConnect | Register</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #0d2e22 0%, #050a08 65%);
+      color: #e6f4ee;
+      padding: 20px;
+    }
+    .card {
+      width: min(420px, 100%);
+      padding: 36px;
+      background: #0b1411;
+      border: 1px solid #1a4736;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+    .brand { color: #2ecc71; font-weight: bold; font-size: 16px; }
+    h1 { margin: 18px 0 8px; font-size: 28px; color: #ffffff; }
+    .sub { margin: 0 0 24px; color: #8caea0; font-size: 14px; line-height: 1.5; }
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: bold;
+      font-size: 13px;
+      color: #b7d5c8;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #050a08;
+      border: 1px solid #1e523e;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2ecc71;
+      box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15);
+    }
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(120deg, #0d6e43, #199e63);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: linear-gradient(120deg, #108250, #20b874); }
+    .error {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: rgba(231, 76, 60, 0.14);
+      border: 1px solid rgba(231, 76, 60, 0.45);
+      border-radius: 8px;
+      color: #ff9c92;
+      font-size: 13px;
+    }
+    .foot {
+      margin-top: 22px;
+      text-align: center;
+      color: #8caea0;
+      font-size: 13px;
+    }
+    .foot a { color: #2ecc71; text-decoration: none; font-weight: bold; }
+    .foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">🌿 CivicConnect</div>
+    <h1>Create account</h1>
+    <p class="sub">Join your neighborhood, report local issues, and earn points on the leaderboard.</p>
+
+    <form method="post" action="{{ url_for('register') }}">
+      <label for="user_name">User name</label>
+      <input id="user_name" name="user_name" type="text" placeholder="Your name" required>
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Create a password" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="foot">
+      Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </main>
+</body>
+</html>
